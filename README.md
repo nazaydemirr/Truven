@@ -1,87 +1,163 @@
 # Truven
 
-Truven, ham iş verisini güvenli import, temizleme, doğrulama ve kanıtlı içgörü akışına dönüştüren bir data intelligence workspace’idir.
+**Ham iş verisinden, kaynağına kadar izlenebilen içgörülere ve raporlara.**
 
-## Kullanım Akışı
+Truven, farklı dosyalardan gelen veriyi şirket ve proje bazında düzenleyen bir veri analizi çalışma alanıdır. Kaynak dosyayı saklar, temizlenmiş sürümler üretir ve insan kararı gereken durumları incelemeye açar. Bir bulguya baktığınızda hangi veriye dayandığını, nasıl hesaplandığını ve hangi sınırlamalarla yorumlanması gerektiğini görebilirsiniz.
 
-1. İlk girişte sol üstteki **Şirketler** alanından yalnızca şirket adını girerek ilk şirketinizi oluşturun.
-2. Aynı menüden başka bir şirket ekleyin veya mevcut şirketi seçin.
-3. Ana sayfadan seçili şirket için proje oluşturun. Her proje; kendi veri setleri, incelemeleri, içgörüleri ve raporları için ayrı bağlamdır.
-4. Seçili projenin **Veri ve analiz** ekranında **Veri ekle** eylemini kullanın. Sistem import isteğine proje kimliğini ekler ve farklı workspace'e ait bir projeyi kabul etmez.
+[Hızlı başlangıç](#hızlı-başlangıç) · [Örnek analiz](#örnek-analiz) · [Mimari](#mimari) · [Geliştirme](#geliştirme-ve-testler)
 
-Kavramsal hiyerarşi: `Workspace → Şirket → Proje → Veri setleri / İncelemeler / İçgörüler / Raporlar`.
+## Uygulamadan ekranlar
 
-## Yerel Çalıştırma
+![Truven proje genel bakışı](docs/images/proje-genel-bakis.jpg)
 
-Günlük başlatma/durdurma, ilk analiz, arşivleme, veri kalıcılığı ve sorun giderme için [yerel kullanım rehberini](infra/runbooks/LOCAL_USAGE.md) kullanın.
+*Proje genel bakışı, seçili projenin kaynaklarını ve analiz durumunu bir araya getirir.*
 
-Mevcut projeleri yedeklemek için `python3 infra/scripts/local_backup.py` çalıştırın. Komut kısa süreli bakım duruşuyla üç yerel veri volume'unu alır ve servisleri yeniden açar; ayrıntılar [yerel yedek rehberinde](infra/runbooks/LOCAL_BACKUP.md).
+![Truven Veri ve analiz ekranı](docs/images/veri-ve-analiz.jpg)
 
-1. İlk kurulumda, yalnız `.env` henüz yoksa `cp .env.example .env` ile yerel değişkenleri oluşturun. Mevcut ayar dosyanızı değiştirmeyin.
-2. `docker compose up --build` komutunu çalıştırın.
-3. API readiness: `http://localhost:8000/ready`; web uygulaması: `http://localhost:5173`.
+*Veri ve analiz ekranında kaynak dosyaları, hazırlık sonuçlarını ve analiz adımlarını takip edebilirsiniz.*
 
-`/health` yalnız API prosesinin canlılığını bildirir. `/ready`, kalıcı runtime'da PostgreSQL, Redis ve object storage bağlantılarını doğrular; bu bağımlılıklardan biri erişilemezken güvenli bir `503 not_ready` yanıtı verir ve bağlantılar geri geldiğinde otomatik toparlanır.
+![Truven İçgörüler ekranı](docs/images/icgoruler.jpg)
 
-Compose; PostgreSQL, Redis, MinIO, API, worker ve web uygulamasını başlatır. Bu, mevcut tek çalışma ortamıdır; herhangi bir ücretli bulut kaynağı oluşturulmaz.
-Yayınlanan portlar varsayılan olarak yalnız `127.0.0.1` arayüzüne bağlanır. Yerel port çakışmalarında `.env` içindeki `TRUVEN_API_PORT`, `TRUVEN_WEB_PORT` ve `TRUVEN_MINIO_CONSOLE_PORT` değerlerini değiştirin; farklı bir host arayüzüne açmak bilinçli olarak gerekirse `TRUVEN_BIND_HOST` değerini açıkça ayarlayın.
-Web container'ı yalnız API ile ortak `edge` ağına katılır; PostgreSQL, Redis ve MinIO erişimi API/worker/migration/test servislerine ayrılmış `backend` ağında kalır.
-API ve worker beklenmeyen proses çıkışlarında `unless-stopped` politikasıyla otomatik yeniden başlar; bilinçli Compose stop çağrısından sonra kapalı kalır. Worker'ın kalıcı lease, heartbeat ve startup recovery akışı yarım kalan işleri güvenli biçimde yeniden kuyruğa alır. Worker healthcheck'i ayrıca polling/recovery döngüsünün güncel heartbeat'ini ve PostgreSQL, Redis ile object storage erişimini doğrular; aktif uzun işlerde başarılı lease yenilemeleri heartbeat'i taze tutar.
-Seçili projenin `/api/workspaces/{workspace_id}/projects/{project_id}/jobs` yanıtı geçmiş iş listesine ek olarak proje-kapsamlı `queued_count`, `running_count` ve `oldest_queued_at` özeti verir. Arayüz bu bilgiyi iş çekmecesinde kuyruk akışı veya artan iş yükü sinyali olarak gösterir; global Redis kuyruk boyutu workspace/proje sınırının dışına çıkarılmaz ve bu sinyal readiness yerine kullanılmaz.
-PostgreSQL de aynı restart politikasını kullanır. Veriler `postgres_data` named volume'unda kalır; healthcheck yalnız veritabanı yeniden bağlantı kabul ettiğinde servisi healthy işaretler.
-Redis kuyruğu da `unless-stopped` ile yeniden başlar. AOF verileri `redis_data` volume'unda tuttuğu için queue listesi ve dedup seti proses yeniden başladığında birlikte yüklenir.
-MinIO object storage aynı politikayla yeniden başlar; bucket ve nesneler `minio_data` volume'unda korunur. Healthcheck yalnız S3 API yeniden hazır olduğunda servisi healthy işaretler.
-Stateless Nginx web container'ı da `unless-stopped` kullanır; proses yeniden başladığında derlenmiş arayüzü sunmaya ve `/api` isteklerini API servisine yönlendirmeye devam eder.
+*İçgörüler ekranı, bulguları ve bunların dayandığı kanıtları gösterir. Görsellerde sentetik demo verisi kullanılmıştır.*
 
-## Taşınabilir Ortam Sözleşmesi
+## Neler yapabilirsiniz?
 
-Uygulama bağlantılarını provider adı ve environment değişkenleriyle alır. Local Compose varsayılan olarak PostgreSQL, Redis, MinIO ve environment tabanlı secret çözümlemesi kullanır. Railway veya ileride başka bir sağlayıcıda aynı isimli değişkenler platformun secret/environment ayarlarından inject edilir; uygulama kodu değişmez.
+| Aşama | Truven’de yapabilecekleriniz |
+| --- | --- |
+| **Kaynakları ekleme** | CSV, XLSX ve JSON verilerini içe aktarın. PDF, PNG ve JPEG dosyalarından metin ve incelenebilir tablo adayları çıkarın. |
+| **Veriyi hazırlama** | Sütun tiplerini, eksik değerleri ve tekrarları inceleyin. Temizleme planı uygulandığında ayrı bir veri sürümü oluşur ve kaynak dosya korunur. |
+| **İnceleme** | Karar gerektiren temizleme, tablo çıkarımı ve veri birleştirme önerilerini ilgili proje içinde değerlendirin. |
+| **Analiz ve doğrulama** | Hazırlanmış veri üzerinde analiz çalıştırın. Bulguları kullanılan veri, hesaplama ve sınırlamalarla birlikte inceleyin. Arka plan işlerinin durumunu üst çubuktan izleyin. |
+| **Raporlama** | Temiz veriyi dışa aktarın, doğrulanmış bulgulardan PDF rapor hazırlayın veya proje çıktılarından ZIP paketi oluşturun. |
+| **Yapay zekâ desteği** | NVIDIA bağlantısı yapılandırıldığında doğrulanmış bir bulguyu açıklatın veya **Kanıta sor** ile bulgunun kapsamına ilişkin soru sorun. |
 
-- `TRUVEN_DATABASE_PROVIDER=postgresql`, `DATABASE_URL`
-- `TRUVEN_QUEUE_PROVIDER=redis`, `REDIS_URL`
-- `TRUVEN_OBJECT_STORAGE_PROVIDER=s3-compatible`, `S3_ENDPOINT_URL`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`
-- `TRUVEN_SECRET_PROVIDER=environment`
+Varsayılan yükleme sınırları dosya başına 50 MB, 1.000.000 satır ve XLSX dosyası başına 15 çalışma sayfasıdır.
 
-Railway için henüz deploy işlemi yapılmaz; ilerideki düşük maliyetli staging akışı için [Railway runbook’u](infra/runbooks/RAILWAY.md) hazır tutulur.
+## Hızlı başlangıç
 
-Ayrı web/API adreslerinde web image'ına `VITE_API_ORIGIN`, API servisine `TRUVEN_CORS_ORIGINS_JSON=["https://web-adresi"]` verilir. Dolu API origin'i bağımsız web image'ı üretir; boş değer Local Compose proxy'sini kullanır. İzin listesi ve bağımsız Nginx kontrolü Railway runbook'unda açıklanır.
+Git ve Docker Compose gerekir. Docker Desktop kullanıyorsanız başlatın. Depoyu GitHub’dan alıyorsanız hesabınızın özel depoya erişimi olmalıdır.
 
-## NVIDIA ile Kanıt-Temelli AI
+```sh
+git clone https://github.com/nazaydemirr/Truven.git
+cd Truven
+test -f .env || cp .env.example .env
+docker compose up -d --build
+docker compose ps --all
+```
 
-AI katmanı isteğe bağlıdır. Anahtar ve model adı boş kaldığında veri analizi, doğrulanmış içgörüler ve raporlar normal çalışır; yalnız AI ile açıklama ve Kanıta sor eylemleri güvenli biçimde “yapılandırılmadı” durumunu gösterir.
+| Adres | Ne için kullanılır? |
+| --- | --- |
+| [http://localhost:5173](http://localhost:5173) | Truven web uygulaması |
+| [http://localhost:8000/docs](http://localhost:8000/docs) | Etkileşimli FastAPI dokümantasyonu |
+| [http://localhost:8000/ready](http://localhost:8000/ready) | PostgreSQL, Redis ve nesne depolama hazırlık kontrolü |
+| [http://localhost:9001](http://localhost:9001) | MinIO yönetim konsolu |
 
-NVIDIA API Catalog anahtarını aldıktan sonra yalnız yerel `.env` dosyanıza şu değerleri ekleyin:
+İlk açılışta imajlar oluşturulur ve `migrate` servisi PostgreSQL şemasını hazırlar. Bu servisin `Exited (0)` durumuna geçmesi normaldir. `/ready` başarılı yanıt verdiğinde uygulamayı açabilirsiniz.
 
-```env
+## Örnek analiz
+
+1. Sol üstteki şirket seçiciden bir şirket ekleyin ve **Yeni proje oluştur** ile bir proje açın.
+2. Projede **Veri ekle** düğmesine basın. Ekran görüntülerindeki örneği denemek için [sentetik bölgesel satış verisini](docs/examples/bolgesel-satislar.csv) indirin ve yükleyin.
+3. **Veri ve analiz** ekranında yüklemeyi ve hazırlık sonucunu inceleyin. **Karar bekleyenler** bölümünde bir öğe varsa ilgili öneriyi değerlendirin. İnceleme kararı için yetkili oturum gerekir. [Yerel kullanım rehberi](infra/runbooks/LOCAL_USAGE.md)
+4. Hazır veri üzerinde analizi çalıştırın. İş ilerlemesini üst çubuktaki arka plan işleri göstergesinden izleyebilirsiniz.
+5. **İçgörüler** ekranında bulguyu ve dayandığı kanıtı açın. Sonucu paylaşmak için **Raporlar** ekranından uygun çıktıyı oluşturun.
+
+Şirket ve proje seçimi, göreceğiniz veri setlerini, incelemeleri, içgörüleri ve raporları belirler. Arka plan işleri tarayıcı sekmesi kapansa da devam eder.
+
+## Mimari
+
+```mermaid
+flowchart LR
+    Browser["Tarayıcı"] --> Web["React · TypeScript · Nginx"]
+    Web -->|"/api"| API["FastAPI"]
+    API -->|İş kaydı| PG[("PostgreSQL")]
+    API -->|Kuyruğa al| Redis[("Redis")]
+    API --> MinIO[("MinIO")]
+    Redis --> Worker["Python worker"]
+    Worker --> PG
+    Worker --> MinIO
+    Worker --> DuckDB["DuckDB ve analiz servisleri"]
+    API -.-> NVIDIA["NVIDIA API · isteğe bağlı"]
+    Worker -.-> NVIDIA
+```
+
+| Bileşen | Sorumluluk |
+| --- | --- |
+| **Web** | React ve TypeScript arayüzünü sunar. Nginx, yerel Compose ortamında `/api` isteklerini FastAPI’ye yönlendirir. |
+| **API ve worker** | API proje kapsamını, istekleri ve iş kayıtlarını yönetir. Worker uzun süren veri hazırlama, analiz ve dışa aktarma işlerini arka planda yürütür. İş sahipliği ve heartbeat, yeniden başlatma sonrası yarım kalan işlerin toparlanmasını sağlar. |
+| **PostgreSQL ve Redis** | PostgreSQL şirketleri, projeleri, sürümleri ve iş kayıtlarını saklar. Redis, kalıcı arka plan iş kuyruğunu tutar. |
+| **MinIO ve DuckDB** | MinIO ham dosyaları, temiz çıktıları ve raporları saklar. DuckDB, analiz servislerinde veri sorgulamak için kullanılır. |
+
+Kodun ana giriş noktaları [web uygulaması](frontend/src/App.tsx), [API](backend/app/main.py) ve [worker](backend/app/worker/__main__.py) dosyalarıdır. Veritabanı migrasyonları [backend/migrations](backend/migrations), çalıştırma ve bakım rehberleri [infra/runbooks](infra/runbooks) altında yer alır.
+
+## Yapılandırma
+
+Yerel ayarlar proje kökündeki `.env` dosyasından okunur. Değişkenlerin açıklamaları ve örnek değerleri [.env.example](.env.example) dosyasında bulunur.
+
+| Ayar | Kullanım |
+| --- | --- |
+| `TRUVEN_WEB_PORT`, `TRUVEN_API_PORT`, `TRUVEN_MINIO_CONSOLE_PORT` | Port çakışmalarında yerel adresleri değiştirir. |
+| `TRUVEN_BIND_HOST` | Yerel servislerin bağlandığı adresi belirler. Varsayılan değer `127.0.0.1`’dir. |
+| `TRUVEN_AUTH_TOKEN_SUBJECTS_JSON` | Yerel inceleme kararları için token’ı mevcut kullanıcı kimliğiyle eşleştirir. İlgili çalışma alanı üyeliği ayrıca gerekir. |
+| `DATABASE_URL`, `REDIS_URL`, `S3_ENDPOINT_URL`, `S3_BUCKET` | Kalıcı servislerin bağlantı ayarlarıdır. Yerel Compose bağlantıları varsayılan olarak kendi servislerine yönlendirir. |
+
+Gerçek parolaları ve API anahtarlarını yerel `.env` dosyasında veya dağıtım ortamının gizli değişkenlerinde saklayın. Web ve API ayrı adreslerde çalışacaksa web imajındaki `VITE_API_ORIGIN` ile API’deki `TRUVEN_CORS_ORIGINS_JSON` ayarlarını eşleştirin. [Dağıtım rehberi](infra/runbooks/DEPLOYMENT.md) · [Railway staging rehberi](infra/runbooks/RAILWAY.md)
+
+### NVIDIA ile kanıt temelli AI
+
+AI anahtarı ve model boşken veri hazırlama, analiz ve raporlama kullanılabilir. **AI ile açıkla** ve **Kanıta sor** özelliklerini açmak için yerel `.env` dosyasında şu alanları doldurun.
+
+```dotenv
 TRUVEN_LLM_PROVIDER=nvidia
-TRUVEN_LLM_API_KEY=nvapi-anahtariniz
 TRUVEN_LLM_BASE_URL=https://integrate.api.nvidia.com/v1
-TRUVEN_LLM_MODEL=build.nvidia.com üzerinde seçtiğiniz model kimliği
-TRUVEN_LLM_TIMEOUT_SECONDS=45
-TRUVEN_LLM_MAX_OUTPUT_TOKENS=900
+TRUVEN_LLM_API_KEY=
+TRUVEN_LLM_MODEL=
 ```
 
-Ardından API ve worker’a yeni değişkenlerin geçmesi için `docker compose up -d --build api worker` çalıştırın. Seçili projede doğrulanmış bir içgörüyü açıp **AI ile açıkla** eylemini kullanın veya **Kanıta sor** ekranında aynı projedeki doğrulanmış bir içgörüyü kaynak seçin.
+`TRUVEN_LLM_API_KEY` alanına NVIDIA API Catalog anahtarınızı, `TRUVEN_LLM_MODEL` alanına seçtiğiniz model kimliğini girin. Ardından `docker compose up -d api worker` ile ayarları uygulayın.
 
-Sistem ham dosya/satır verisi ya da PII göndermez; yalnız kanıt paketi özetini gönderir. Model yeni sayı hesaplayamaz, kesin nedensellik iddiası üretemez ve serbest SQL/Python/shell çalıştıramaz. NVIDIA API Catalog geliştirme erişiminde oran/kota sınırları olabilir; bu nedenle gerçek anahtar ile ilk kontrolünüz yalnız yapay veya PII içermeyen bir doğrulanmış içgörü üzerinde olmalıdır.
+**AI ile açıkla** ve **Kanıta sor**, doğrulanmış bulgunun kanıt özetini kullanır. Hesaplamalar analiz servislerinde yapılır. Ham satırlar ve kişisel veri içeren kanıtlar bu açıklama akışında sağlayıcıya gönderilmez.
 
-## Yerel Testler
+## Geliştirme ve testler
 
-```bash
-python3 -m pip install -r requirements.txt -r backend/requirements-test.txt
+Container imajları backend için Python 3.11, frontend için Node.js 24 kullanır. Aşağıdaki yerel komutları proje kökünden çalıştırın.
 
-TRUVEN_PYTHONPATH=/Users/nazlicanaydemir/Library/Python/3.9/lib/python/site-packages \
-PYTHONPATH="$TRUVEN_PYTHONPATH:backend" python3 -m pytest backend/tests -q
+**Backend ve altyapı testleri**
 
-(cd frontend && npm test -- --run && npm run build)
+```sh
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt -r backend/requirements-test.txt
+PYTHONPATH=backend python -m pytest backend/tests infra/tests -q
+```
 
+Bazı belge ve OCR testleri için yerel ortamda Tesseract ve Poppler gerekir. Docker backend imajı bu araçları içerir.
+
+**Frontend testleri ve derleme**
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend test
+npm --prefix frontend run build
+```
+
+**Kalıcı servis ve yayın kontrolleri**
+
+```sh
 python3 infra/scripts/service_tests.py
+python3 infra/scripts/local_release_check.py
 ```
 
-Servisli test komutu her çalıştırmada ayrı bir geçici Compose projesi oluşturur. PostgreSQL, Redis ve MinIO yalnız test ağına bağlıdır; depolar bellekte tutulur. Sonuç başarılı veya başarısız olsa da geçici servisler temizlenir. Mevcut uygulamanın verileri ve AI anahtarları kullanılmaz. Komutları proje kökünden çalıştırın.
+İlk komut PostgreSQL, Redis ve MinIO entegrasyonlarını geçici bir Compose ortamında test eder. İkinci komut HTTP üzerinden analiz, arka plan işleri, rapor indirme, yeniden başlatma sonrası kalıcılık ve geri yüklemeyi sentetik veriyle doğrular. [Kabul matrisi](docs/ACCEPTANCE_MATRIX.md) · [Yayın provası](infra/runbooks/LOCAL_RELEASE_CHECK.md)
 
-Gerçek HTTP/Redis worker akışları, rapor indirme, restart kalıcılığı ve PostgreSQL/MinIO geri yükleme için `python3 infra/scripts/local_release_check.py` çalıştırın. Bu komut sentetik verili ayrı bir geçici Compose ortamı oluşturup temizler; ayrıntılar [yerel yayın provasında](infra/runbooks/LOCAL_RELEASE_CHECK.md).
+## Yerel bakım
 
-## Güvenlik Notu
+| İhtiyaç | Komut |
+| --- | --- |
+| Servislerin ve migration’ın durumunu kontrol etme | `docker compose ps --all` |
+| API ve worker günlüklerini inceleme | `docker compose logs --tail 100 api worker` |
+| Kod değişikliklerinden sonra imajları yenileme | `docker compose up -d --build api worker web` |
+| Servisleri durdurma | `docker compose stop` |
+| Yerel veri yedeği alma | `python3 infra/scripts/local_backup.py` |
 
-`.env.example` yalnızca örnek değerler içerir. Yerel `.env` dosyanız gerçek parola ve API anahtarları içerebilir; source control’e yazılmaz.
+PostgreSQL, Redis ve MinIO verileri adlandırılmış Docker volume’larında saklanır. `docker compose stop` bu verileri korur. Yedekleme kısa bir bakım duruşu gerektirir. [Yerel kullanım](infra/runbooks/LOCAL_USAGE.md) · [Yedekleme ve geri yükleme](infra/runbooks/LOCAL_BACKUP.md)
