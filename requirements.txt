@@ -1,0 +1,16 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+python-multipart==0.0.20
+anyio==4.12.1
+httpx==0.28.1
+openpyxl==3.1.5
+reportlab==4.2.5
+pypdf==5.1.0
+Pillow==11.3.0
+pytesseract==0.3.13
+SQLAlchemy==2.0.36
+psycopg[binary]==3.2.4
+boto3==1.35.86
+redis==5.2.1
+duckdb>=1.1,<2

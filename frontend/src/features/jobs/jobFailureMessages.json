@@ -1,0 +1,62 @@
+{
+  "UNSUPPORTED_FILE": {
+    "title": "Dosya türü desteklenmiyor",
+    "action": "CSV veya XLSX biçiminde bir dosya yükleyin."
+  },
+  "FILE_TOO_LARGE": {
+    "title": "Dosya boyutu sınırı aşıldı",
+    "action": "Dosyayı küçültün veya daha küçük parçalara bölüp yeniden yükleyin."
+  },
+  "ROW_LIMIT_EXCEEDED": {
+    "title": "Satır sınırı aşıldı",
+    "action": "Dosyayı daha küçük parçalara bölüp yeniden yükleyin."
+  },
+  "SHEET_LIMIT_EXCEEDED": {
+    "title": "Sayfa sınırı aşıldı",
+    "action": "Çalışma kitabındaki sayfa sayısını azaltıp yeniden yükleyin."
+  },
+  "PASSWORD_PROTECTED": {
+    "title": "Dosya parola korumalı",
+    "action": "Parola korumasını kaldırıp dosyayı yeniden yükleyin."
+  },
+  "MACRO_FILE_UNSUPPORTED": {
+    "title": "Makrolu dosya desteklenmiyor",
+    "action": "Makrosuz .xlsx veya UTF-8 CSV dosyası yükleyin."
+  },
+  "CSV_PARSE_ERROR": {
+    "title": "CSV dosyası okunamadı",
+    "action": "Başlık içeren, UTF-8 kodlu CSV dosyasını yeniden yükleyin."
+  },
+  "ENCODING_ERROR": {
+    "title": "Dosya metin kodlaması okunamadı",
+    "action": "Dosyayı UTF-8 olarak kaydedin veya encoding seçimi için yeniden yükleyin."
+  },
+  "INSUFFICIENT_DATA": {
+    "title": "İşlem için yeterli veri yok",
+    "action": "Daha fazla kayıt ekleyin veya temizleme kararlarını gözden geçirin."
+  },
+  "PII_DETECTION_UNCERTAIN": {
+    "title": "Hassas alanlar güvenle sınıflandırılamadı",
+    "action": "Hassas alanları inceleyip güvenli bir karar verin."
+  },
+  "TOOL_VALIDATION_ERROR": {
+    "title": "İşlem girdisi doğrulanamadı",
+    "action": "Kaynak veya proje değişikliklerini gözden geçirip işlemi yeniden başlatın."
+  },
+  "TOOL_TIMEOUT": {
+    "title": "Analiz adımı süre sınırına ulaştı",
+    "action": "Korunan girdilerle adımı yeniden deneyin."
+  },
+  "SANDBOX_RESOURCE_LIMIT": {
+    "title": "Analiz adımı kaynak sınırına ulaştı",
+    "action": "Veri kapsamını küçültüp işlemi yeniden deneyin."
+  },
+  "WORKFLOW_TIMEOUT": {
+    "title": "Arka plan işlemi kesintiye uğradı",
+    "action": "Korunan girdilerle adımı yeniden deneyin."
+  },
+  "USER_CANCELLED": {
+    "title": "İşlem iptal edildi",
+    "action": "Gerekirse işlemi yeniden başlatın."
+  }
+}

@@ -1,0 +1,17 @@
+.file-row--uploading .file-progress-icon {
+  color: #31766f;
+  animation: spin 800ms linear infinite;
+}
+
+.file-row--uploading .file-detail p {
+  color: #53686b;
+}
+
+.file-row--uploading .file-detail p strong {
+  color: #36585a;
+}
+
+.file-row .icon-action:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}

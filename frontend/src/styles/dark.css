@@ -1,0 +1,634 @@
+/* Dark mode is an explicit surface map so every workflow keeps its visual hierarchy. */
+:root[data-theme="dark"] {
+  background: var(--color-background-page);
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root,
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .page,
+:root[data-theme="dark"] .data-hub,
+:root[data-theme="dark"] .analysis-workspace,
+:root[data-theme="dark"] .reports-hub,
+:root[data-theme="dark"] .review-queue-redesign {
+  color: var(--color-text-primary);
+  background-color: var(--color-background-page);
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-surface-primary);
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .secondary-action,
+:root[data-theme="dark"] .icon-action,
+:root[data-theme="dark"] .return-link,
+:root[data-theme="dark"] .source-link,
+:root[data-theme="dark"] .report-library-link,
+:root[data-theme="dark"] .report-download-action,
+:root[data-theme="dark"] .review-evidence-toggle {
+  color: var(--color-action-text);
+}
+
+:root[data-theme="dark"] .secondary-action,
+:root[data-theme="dark"] .icon-action,
+:root[data-theme="dark"] .report-download-action {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-primary);
+}
+
+:root[data-theme="dark"] .secondary-action:hover,
+:root[data-theme="dark"] .icon-action:hover,
+:root[data-theme="dark"] .report-download-action:hover {
+  border-color: var(--color-action-text);
+  background: var(--color-surface-accent);
+}
+
+:root[data-theme="dark"] .ui-table-scroll,
+:root[data-theme="dark"] .ui-table th,
+:root[data-theme="dark"] .ui-table td {
+  border-color: var(--color-border-subtle);
+}
+
+:root[data-theme="dark"] .ui-table th {
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .ui-table tbody tr:hover {
+  background: var(--color-surface-muted);
+}
+
+/* Project overview and data preparation */
+:root[data-theme="dark"] .dashboard-overview.project-overview .dashboard-hero h1,
+:root[data-theme="dark"] .dashboard-hero h2,
+:root[data-theme="dark"] .dashboard-overview .project-flow strong,
+:root[data-theme="dark"] .dashboard-panel-heading h3,
+:root[data-theme="dark"] .dashboard-next-action h3,
+:root[data-theme="dark"] .dashboard-next-action > strong,
+:root[data-theme="dark"] .project-activity h3,
+:root[data-theme="dark"] .activity-row strong,
+:root[data-theme="dark"] .source-name,
+:root[data-theme="dark"] .project-command h3,
+:root[data-theme="dark"] .data-readiness h2,
+:root[data-theme="dark"] .data-readiness li strong,
+:root[data-theme="dark"] .data-hub-heading h1 {
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .dashboard-overview .dashboard-hero p,
+:root[data-theme="dark"] .dashboard-overview .project-flow small,
+:root[data-theme="dark"] .dashboard-panel-heading p,
+:root[data-theme="dark"] .dashboard-next-action > p,
+:root[data-theme="dark"] .dashboard-next-action ul,
+:root[data-theme="dark"] .activity-row p,
+:root[data-theme="dark"] .project-command p,
+:root[data-theme="dark"] .data-readiness p,
+:root[data-theme="dark"] .data-readiness ul {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .project-health,
+:root[data-theme="dark"] .dashboard-overview .project-flow,
+:root[data-theme="dark"] .source-status,
+:root[data-theme="dark"] .dashboard-next-action,
+:root[data-theme="dark"] .project-activity,
+:root[data-theme="dark"] .project-overview,
+:root[data-theme="dark"] .hero-panel,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .memory-card,
+:root[data-theme="dark"] .project-command,
+:root[data-theme="dark"] .data-readiness,
+:root[data-theme="dark"] .source-inventory,
+:root[data-theme="dark"] .source-extraction-preview,
+:root[data-theme="dark"] .dataset-preview-shell,
+:root[data-theme="dark"] .source-output-panel {
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .source-table th,
+:root[data-theme="dark"] .source-table td {
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .overview-section-heading > svg,
+:root[data-theme="dark"] .overview-empty,
+:root[data-theme="dark"] .project-next-action,
+:root[data-theme="dark"] .dashboard-next-action .next-action-icon {
+  border-color: var(--color-border-accent);
+  background: var(--color-surface-accent);
+}
+
+:root[data-theme="dark"] .overview-error {
+  border-color: var(--color-status-error);
+  background: var(--color-status-error-surface);
+}
+
+:root[data-theme="dark"] .dashboard-overview .project-flow li:not(:last-child)::after {
+  background: var(--color-border-subtle);
+}
+
+:root[data-theme="dark"] .dashboard-overview .flow-icon,
+:root[data-theme="dark"] .source-type,
+:root[data-theme="dark"] .source-readiness {
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .dashboard-overview .project-flow li.is-complete .flow-icon,
+:root[data-theme="dark"] .project-command .next-action-icon,
+:root[data-theme="dark"] .data-readiness.is-success,
+:root[data-theme="dark"] .source-readiness.is-ready,
+:root[data-theme="dark"] .source-type-table {
+  border-color: var(--color-border-accent, var(--color-border-strong));
+  background: var(--color-surface-accent);
+  color: var(--color-action-text);
+}
+
+:root[data-theme="dark"] .project-health.is-review,
+:root[data-theme="dark"] .project-command.is-review,
+:root[data-theme="dark"] .overview-partial-warning,
+:root[data-theme="dark"] .data-readiness.is-warning,
+:root[data-theme="dark"] .insight-load-warning,
+:root[data-theme="dark"] .project-refresh-warning,
+:root[data-theme="dark"] .review-refresh-warning,
+:root[data-theme="dark"] .data-hub-load-warning,
+:root[data-theme="dark"] .dataset-preview-controls.has-error,
+:root[data-theme="dark"] .source-type-image {
+  border-color: var(--color-status-warning);
+  background: var(--color-status-warning-surface);
+  color: var(--color-status-warning);
+}
+
+:root[data-theme="dark"] .project-health.is-ready,
+:root[data-theme="dark"] .project-health.is-complete {
+  border-color: var(--color-status-success);
+  background: var(--color-status-success-surface);
+  color: var(--color-status-success);
+}
+
+:root[data-theme="dark"] .source-type-document {
+  background: var(--color-status-info-surface);
+  color: var(--color-status-info);
+}
+
+:root[data-theme="dark"] .source-readiness.is-included,
+:root[data-theme="dark"] .source-state.ready {
+  background: var(--color-status-success-surface);
+  color: var(--color-status-success);
+}
+
+:root[data-theme="dark"] .source-readiness.is-review,
+:root[data-theme="dark"] .source-state.review {
+  background: var(--color-status-warning-surface);
+  color: var(--color-status-warning);
+}
+
+:root[data-theme="dark"] .source-readiness.is-unavailable {
+  background: var(--color-status-error-surface);
+  color: var(--color-status-error);
+}
+
+/* Analysis workspace */
+:root[data-theme="dark"] .analysis-workspace-heading h1,
+:root[data-theme="dark"] .analysis-source-list h2,
+:root[data-theme="dark"] .analysis-source-detail h2,
+:root[data-theme="dark"] .analysis-next-step h2,
+:root[data-theme="dark"] .analysis-source-name,
+:root[data-theme="dark"] .analysis-advanced summary {
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .analysis-ready,
+:root[data-theme="dark"] .analysis-source-columns,
+:root[data-theme="dark"] .analysis-source-type-summary,
+:root[data-theme="dark"] .analysis-source-format,
+:root[data-theme="dark"] .analysis-plan-copy,
+:root[data-theme="dark"] .analysis-preview-empty {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .analysis-stage-nav,
+:root[data-theme="dark"] .analysis-source-list,
+:root[data-theme="dark"] .analysis-source-detail,
+:root[data-theme="dark"] .analysis-next-step,
+:root[data-theme="dark"] .analysis-advanced,
+:root[data-theme="dark"] .analysis-step-results,
+:root[data-theme="dark"] .analysis-lineage {
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface-primary);
+  box-shadow: var(--shadow-panel);
+}
+
+:root[data-theme="dark"] .analysis-stage-nav li:not(:last-child)::after,
+:root[data-theme="dark"] .analysis-source-list > header,
+:root[data-theme="dark"] .analysis-source-type-summary,
+:root[data-theme="dark"] .analysis-source-list li {
+  border-color: var(--color-border-subtle);
+}
+
+:root[data-theme="dark"] .analysis-stage-nav li,
+:root[data-theme="dark"] .analysis-stage-nav span {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .analysis-stage-nav span {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-secondary);
+}
+
+:root[data-theme="dark"] .analysis-stage-nav small {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .analysis-stage-nav .is-active span {
+  border-color: var(--color-action-primary);
+  background: var(--color-action-primary);
+  color: var(--color-text-inverse);
+}
+
+:root[data-theme="dark"] .analysis-source-type-summary span,
+:root[data-theme="dark"] .analysis-source-list li button:hover,
+:root[data-theme="dark"] .analysis-source-list li button.is-selected {
+  background: var(--color-surface-selection);
+}
+
+:root[data-theme="dark"] .analysis-source-list li button {
+  background: var(--color-surface-primary);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .analysis-source-name svg,
+:root[data-theme="dark"] .analysis-stage-nav .is-active,
+:root[data-theme="dark"] .analysis-advanced summary {
+  color: var(--color-action-text);
+}
+
+:root[data-theme="dark"] .analysis-advanced button,
+:root[data-theme="dark"] .analysis-lineage span,
+:root[data-theme="dark"] .analysis-next-step .next-action-icon {
+  background: var(--color-surface-accent);
+  color: var(--color-action-text);
+}
+
+:root[data-theme="dark"] .analysis-source-detail header p,
+:root[data-theme="dark"] .analysis-source-detail h3,
+:root[data-theme="dark"] .analysis-lineage,
+:root[data-theme="dark"] .analysis-next-step > p {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .analysis-next-step > strong {
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .analysis-preview-empty {
+  border-color: var(--color-border-accent);
+  background: var(--color-surface-muted);
+}
+
+:root[data-theme="dark"] .analysis-source-state.is-included,
+:root[data-theme="dark"] .analysis-detail-status.is-included {
+  background: var(--color-status-success-surface);
+  color: var(--color-status-success);
+}
+
+:root[data-theme="dark"] .analysis-source-state.is-review,
+:root[data-theme="dark"] .analysis-detail-status.is-review {
+  background: var(--color-status-warning-surface);
+  color: var(--color-status-warning);
+}
+
+:root[data-theme="dark"] .analysis-source-state.is-unavailable,
+:root[data-theme="dark"] .analysis-detail-status.is-unavailable {
+  background: var(--color-status-error-surface);
+  color: var(--color-status-error);
+}
+
+/* Insight workspace */
+:root[data-theme="dark"] .insight-board {
+  --insight-page: var(--color-background-page);
+  --insight-surface: var(--color-surface-primary);
+  --insight-soft: var(--color-surface-muted);
+  --insight-ink: var(--color-text-primary);
+  --insight-body: var(--color-text-secondary);
+  --insight-meta: var(--color-text-secondary);
+  --insight-teal: var(--color-action-primary);
+  --insight-border: var(--color-border-subtle);
+}
+
+:root[data-theme="dark"] .insight-board .page-heading > div > p:last-child,
+:root[data-theme="dark"] .insight-health b,
+:root[data-theme="dark"] .insight-priority-list header p,
+:root[data-theme="dark"] .insight-priority-list li button small,
+:root[data-theme="dark"] .selected-insight header p,
+:root[data-theme="dark"] .insight-question p,
+:root[data-theme="dark"] .insight-question label,
+:root[data-theme="dark"] .insight-aggregate-note {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .insight-health,
+:root[data-theme="dark"] .insight-board-grid,
+:root[data-theme="dark"] .insight-priority-list,
+:root[data-theme="dark"] .selected-insight,
+:root[data-theme="dark"] .insight-priority-list li button,
+:root[data-theme="dark"] .insight-priority-list footer,
+:root[data-theme="dark"] .insight-scope div,
+:root[data-theme="dark"] .insight-question,
+:root[data-theme="dark"] .insight-question textarea {
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .insight-health > div:hover,
+:root[data-theme="dark"] .insight-priority-list li button:hover {
+  background: var(--color-surface-muted);
+}
+
+:root[data-theme="dark"] .insight-priority-list li button.is-selected {
+  background: var(--color-surface-selection);
+}
+
+:root[data-theme="dark"] .insight-priority-list li button strong,
+:root[data-theme="dark"] .insight-priority-list header h2,
+:root[data-theme="dark"] .insight-recommendation h3,
+:root[data-theme="dark"] .insight-scope dd,
+:root[data-theme="dark"] .insight-question h3,
+:root[data-theme="dark"] .insight-success-measure strong,
+:root[data-theme="dark"] .insight-evidence-summary > h3 {
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .insight-recommendation {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-accent);
+}
+
+:root[data-theme="dark"] .insight-recommendation p,
+:root[data-theme="dark"] .insight-scope dt,
+:root[data-theme="dark"] .insight-success-measure {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .selected-insight .ui-status,
+:root[data-theme="dark"] .insight-priority-list li button > span {
+  background: var(--color-surface-accent);
+  color: var(--color-action-text);
+}
+
+:root[data-theme="dark"] .insight-actions .secondary-action {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .insight-actions .secondary-action:hover {
+  border-color: var(--color-action-text);
+  background: var(--color-surface-accent);
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .insight-limitation {
+  border-color: var(--color-status-warning);
+  background: var(--color-status-warning-surface);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .insight-limitation strong {
+  color: var(--color-status-warning);
+}
+
+/* Reports */
+:root[data-theme="dark"] .reports-hub,
+:root[data-theme="dark"] .reports-hub .reports-heading h1,
+:root[data-theme="dark"] .report-builder h2,
+:root[data-theme="dark"] .report-live-preview h2,
+:root[data-theme="dark"] .reports-delivery h2,
+:root[data-theme="dark"] .report-recent h2,
+:root[data-theme="dark"] .report-library h2,
+:root[data-theme="dark"] .manager-insight-selection strong,
+:root[data-theme="dark"] .preview-finding h3,
+:root[data-theme="dark"] .report-library-name strong,
+:root[data-theme="dark"] .report-library-filter-empty h3 {
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .reports-summary,
+:root[data-theme="dark"] .reports-context-note,
+:root[data-theme="dark"] .report-builder > p,
+:root[data-theme="dark"] .report-live-preview > p,
+:root[data-theme="dark"] .manager-insight-selection,
+:root[data-theme="dark"] .manager-insight-selection small,
+:root[data-theme="dark"] .report-builder-footer p,
+:root[data-theme="dark"] .preview-finding p,
+:root[data-theme="dark"] .preview-document dd,
+:root[data-theme="dark"] .reports-delivery p,
+:root[data-theme="dark"] .reports-delivery small,
+:root[data-theme="dark"] .report-recent th,
+:root[data-theme="dark"] .report-recent td,
+:root[data-theme="dark"] .report-library > header p,
+:root[data-theme="dark"] .report-library > header > span,
+:root[data-theme="dark"] .report-library-name small,
+:root[data-theme="dark"] .report-library-filter-empty {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .report-recent-empty {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .reports-hub .reports-tabs,
+:root[data-theme="dark"] .reports-hub .reports-tabs button,
+:root[data-theme="dark"] .reports-context-note,
+:root[data-theme="dark"] .reports-workspace,
+:root[data-theme="dark"] .report-builder,
+:root[data-theme="dark"] .manager-insight-selection label,
+:root[data-theme="dark"] .preview-document,
+:root[data-theme="dark"] .preview-document dl > div,
+:root[data-theme="dark"] .reports-delivery,
+:root[data-theme="dark"] .reports-delivery section,
+:root[data-theme="dark"] .report-recent,
+:root[data-theme="dark"] .report-recent td,
+:root[data-theme="dark"] .report-library,
+:root[data-theme="dark"] .report-library > header,
+:root[data-theme="dark"] .report-library-tools {
+  border-color: var(--color-border-subtle);
+}
+
+:root[data-theme="dark"] .reports-hub .reports-tabs button,
+:root[data-theme="dark"] .reports-context-note,
+:root[data-theme="dark"] .reports-workspace,
+:root[data-theme="dark"] .manager-insight-selection label,
+:root[data-theme="dark"] .preview-document,
+:root[data-theme="dark"] .reports-delivery section,
+:root[data-theme="dark"] .report-recent,
+:root[data-theme="dark"] .report-library,
+:root[data-theme="dark"] .report-library-search,
+:root[data-theme="dark"] .report-library-filter select {
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .manager-insight-selection label.is-selected,
+:root[data-theme="dark"] .report-library-tools,
+:root[data-theme="dark"] .report-library .ui-table tbody tr:hover {
+  background: var(--color-surface-muted);
+}
+
+:root[data-theme="dark"] .manager-insight-selection em,
+:root[data-theme="dark"] .report-format {
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .manager-insight-selection em.is-high,
+:root[data-theme="dark"] .report-live-preview > header span,
+:root[data-theme="dark"] .report-live-preview > header span.is-active {
+  background: var(--color-status-success-surface) !important;
+  color: var(--color-status-success) !important;
+}
+
+:root[data-theme="dark"] .manager-insight-selection em.is-medium {
+  background: var(--color-status-warning-surface);
+  color: var(--color-status-warning);
+}
+
+:root[data-theme="dark"] .report-live-preview > header span.is-error {
+  background: var(--color-status-error-surface) !important;
+  color: var(--color-status-error) !important;
+}
+
+:root[data-theme="dark"] .report-download-ready {
+  border-color: var(--color-status-success) !important;
+  background: var(--color-status-success-surface) !important;
+  color: var(--color-status-success) !important;
+}
+
+:root[data-theme="dark"] .report-flow,
+:root[data-theme="dark"] .report-flow li > span:last-child {
+  background: var(--color-surface-muted);
+}
+
+:root[data-theme="dark"] .report-flow,
+:root[data-theme="dark"] .report-flow li:not(:last-child)::after {
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .report-flow li:not(:last-child)::after {
+  background: var(--color-border-subtle);
+}
+
+:root[data-theme="dark"] .report-flow-marker {
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .report-flow strong,
+:root[data-theme="dark"] .report-flow small,
+:root[data-theme="dark"] .report-state,
+:root[data-theme="dark"] .report-recent td:first-child {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .report-flow .is-complete .report-flow-marker {
+  background: var(--color-status-success-surface);
+  color: var(--color-status-success);
+}
+
+:root[data-theme="dark"] .report-flow .is-error .report-flow-marker {
+  background: var(--color-status-error-surface);
+  color: var(--color-status-error);
+}
+
+/* Review and confirmation surfaces */
+:root[data-theme="dark"] .review-queue-redesign .review-card.is-selected {
+  background: var(--color-surface-selection);
+}
+
+:root[data-theme="dark"] .review-before-after {
+  border-color: var(--color-status-warning);
+  background: var(--color-status-warning-surface);
+}
+
+:root[data-theme="dark"] .review-before-after > div {
+  border-color: var(--color-border-subtle);
+}
+
+:root[data-theme="dark"] .review-reversible-note {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-accent);
+  color: var(--color-action-text);
+}
+
+:root[data-theme="dark"] .review-action-bar {
+  background: var(--color-surface-primary);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, .22);
+}
+
+:root[data-theme="dark"] .review-skeleton,
+:root[data-theme="dark"] .overview-skeleton span,
+:root[data-theme="dark"] .dashboard-skeleton span {
+  background: linear-gradient(
+    90deg,
+    var(--color-skeleton-base) 15%,
+    var(--color-skeleton-highlight) 40%,
+    var(--color-skeleton-base) 65%
+  );
+  background-size: 200% 100%;
+}
+
+:root[data-theme="dark"] .deletion-dialog-backdrop {
+  background: var(--color-overlay);
+}
+
+:root[data-theme="dark"] .deletion-dialog {
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-overlay);
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .deletion-dialog h2,
+:root[data-theme="dark"] .deletion-dialog-copy strong,
+:root[data-theme="dark"] .deletion-dialog input {
+  color: var(--color-text-primary);
+}
+
+:root[data-theme="dark"] .deletion-dialog-copy,
+:root[data-theme="dark"] .deletion-dialog-note,
+:root[data-theme="dark"] .deletion-dialog label {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .deletion-dialog input {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-primary);
+}
+
+:root[data-theme="dark"] .company-options .company-delete-trigger:hover,
+:root[data-theme="dark"] .company-options .company-delete-trigger:focus-visible {
+  background: var(--color-status-error-surface);
+  color: var(--color-status-error);
+}
+
+@media (max-width: 767px) {
+  :root[data-theme="dark"] .mobile-nav button.active {
+    background: var(--color-surface-selection);
+    color: var(--color-action-text);
+  }
+}

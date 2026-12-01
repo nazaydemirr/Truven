@@ -1,0 +1,313 @@
+.job-action-error {
+  margin: var(--space-3) 0 0;
+  color: var(--color-status-error);
+  font: 500 13px/20px var(--font-ui);
+}
+
+.job-notice--success {
+  background: var(--color-status-success-surface);
+  color: var(--color-status-success);
+}
+
+.job-failure-guidance {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-status-error-surface);
+  color: var(--color-text-primary);
+}
+
+.job-failure-guidance > svg {
+  margin-top: 2px;
+  color: var(--color-status-error);
+}
+
+.job-failure-guidance strong,
+.job-failure-guidance p,
+.job-failure-guidance span {
+  display: block;
+}
+
+.job-failure-guidance strong {
+  font: 650 14px/20px var(--font-ui);
+}
+
+.job-failure-guidance p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-primary);
+  font: 400 13px/19px var(--font-ui);
+}
+
+.job-failure-guidance span {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font: 400 12px/18px var(--font-ui);
+}
+
+.job-trigger-icon {
+  display: none;
+}
+
+.job-drawer-backdrop {
+  z-index: 30;
+  display: none;
+}
+
+.job-indicator .job-drawer {
+  position: fixed;
+  z-index: 31;
+  top: 68px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100vh - 84px);
+  overflow: hidden;
+}
+
+.job-drawer > header {
+  flex: 0 0 auto;
+}
+
+.job-drawer-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.job-queue-status {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+}
+
+.job-queue-status > svg {
+  margin-top: 2px;
+  color: var(--color-status-info);
+}
+
+.job-queue-status.is-busy > svg {
+  color: var(--color-status-warning);
+}
+
+.job-queue-status strong,
+.job-queue-status p,
+.job-queue-status span {
+  display: block;
+}
+
+.job-queue-status strong {
+  font: 650 14px/20px var(--font-ui);
+}
+
+.job-queue-status p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-primary);
+  font: 500 13px/19px var(--font-ui);
+}
+
+.job-queue-status span {
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+  font: 400 12px/18px var(--font-ui);
+}
+
+.job-drawer-actions {
+  display: grid;
+  flex: 0 0 auto;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-primary);
+}
+
+.job-drawer-actions:empty {
+  display: none;
+}
+
+.job-drawer-actions .job-action-error {
+  margin: 0;
+}
+
+.job-drawer-actions .ui-button,
+.job-drawer-actions .secondary-action {
+  width: 100%;
+  justify-content: center;
+}
+
+.job-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.job-row:hover {
+  background: var(--color-surface-secondary);
+}
+
+.job-row:focus-visible {
+  outline: 2px solid var(--color-status-info);
+  outline-offset: 2px;
+}
+
+.job-row.is-selected {
+  background: var(--color-surface-secondary);
+  box-shadow: inset 3px 0 var(--color-action-primary);
+}
+
+.job-row > svg {
+  color: var(--color-text-secondary);
+}
+
+.job-row.is-running > svg {
+  color: var(--color-status-info);
+}
+
+.job-row.is-completed > svg {
+  color: var(--color-status-success);
+}
+
+.job-row.needs-review > svg {
+  color: var(--color-status-warning);
+}
+
+.job-row.is-failed > svg {
+  color: var(--color-status-error);
+}
+
+.job-project-group > .job-row > svg {
+  color: var(--color-action-primary);
+}
+
+.job-row-copy,
+.job-row-copy strong,
+.job-row-copy > span {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job-row-copy strong {
+  font: 600 13px/18px var(--font-ui);
+}
+
+.job-row-copy > span {
+  color: var(--color-text-secondary);
+  font: 400 12px/18px var(--font-ui);
+}
+
+.job-state-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+
+.job-row.is-running .job-state-dot {
+  background: var(--color-status-info);
+}
+
+.job-row.is-completed .job-state-dot {
+  background: var(--color-status-success);
+}
+
+.job-row.needs-review .job-state-dot {
+  background: var(--color-status-warning);
+}
+
+.job-row.is-failed .job-state-dot {
+  background: var(--color-status-error);
+}
+
+.job-drawer-actions > .ui-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@media (max-width: 767px) {
+  .job-indicator {
+    flex: 0 0 44px;
+  }
+
+  .job-trigger {
+    display: grid;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    place-items: center;
+  }
+
+  .job-trigger .ui-status,
+  .job-trigger > span:last-child {
+    display: none;
+  }
+
+  .job-trigger-icon {
+    display: grid;
+    place-items: center;
+    color: var(--color-text-secondary);
+  }
+
+  .job-trigger-icon.is-running {
+    color: var(--color-status-info);
+  }
+
+  .job-trigger-icon.is-completed {
+    color: var(--color-status-success);
+  }
+
+  .job-trigger-icon.needs-review {
+    color: var(--color-status-warning);
+  }
+
+  .job-trigger-icon.is-failed {
+    color: var(--color-status-error);
+  }
+
+  .job-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    display: block;
+    background: var(--color-overlay);
+  }
+
+  .job-indicator .job-drawer {
+    inset: auto 0 0;
+    width: auto;
+    max-height: min(80vh, 720px);
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  }
+
+  .job-drawer .icon-action {
+    width: 44px;
+    height: 44px;
+  }
+
+  .job-drawer-actions .ui-button,
+  .job-drawer-actions .secondary-action {
+    min-height: 44px;
+  }
+}
