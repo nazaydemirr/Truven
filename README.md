@@ -35,7 +35,7 @@ Varsayılan yükleme sınırları dosya başına 50 MB, 1.000.000 satır ve XLSX
 
 ## Hızlı başlangıç
 
-Git ve Docker Compose gerekir. Docker Desktop kullanıyorsanız başlatın. Depoyu GitHub’dan alıyorsanız hesabınızın özel depoya erişimi olmalıdır.
+Git ve Docker Compose gerekir. Docker Desktop kullanıyorsanız başlatın.
 
 ```sh
 git clone https://github.com/nazaydemirr/Truven.git
